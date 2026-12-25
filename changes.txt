@@ -1,0 +1,90 @@
+﻿GAME CORNER, WHAT'S NEW
+
+The version stands on the start page of the game, in the OPTION of the run menu and in your playtest log.
+
+
+Playtest 23, 25 December 2026
+- With its Mega Stone in hand a Pokémon gets the moves that fit the Mega (stats, type, ability). They change as soon as you give it the stone or take it away, unless you picked moves by hand.
+- The automatic moves and the TMS list know the sun and rain a Pokémon brings itself. Solar Beam is on the first page for Charizard with Charizardite Y.
+
+Playtest 22, 25 December 2026, nothing is hidden in the TMS list anymore
+- Status moves like Baton Pass, Memento, Charm or Screech can be bought, too. They are at the end of the list.
+- MEW only saw its moves from A to F. Slaking, Rhydon, Aggron and a few others missed the end of their list.
+- Heat Rock and the other weather rocks are also in the shop when somebody knows the weather move, not only for the ability.
+
+Playtest 21, 25 December 2026
+- The TMS list shows everything a Pokémon can buy. The best 16 are still on the first page, the rest is below (scroll or SORT). Solar Beam was missing for Charizard, for example.
+
+Playtest 20, 25 December 2026, new Fire starter
+- Charmander instead of Tepig, with Charizardite Y.
+- Torchic instead of Charmander in the CLIFFS reel before Winona.
+- Mega Emboar has its normal ability again (Mold Breaker).
+- New hints on the starter screen.
+
+Playtest 19, 25 December 2026
+- Mega Emboar has a new ability, Hard Head: recoil moves are 20 % stronger and no longer hurt it (Reckless and Rock Head in one).
+
+Playtest 18, 25 December 2026
+- Mega Emboar has Reckless instead of Mold Breaker: 20 % more power for Flare Blitz, Head Smash, Take Down, Double-Edge and Wild Charge.
+
+Playtest 17, 25 December 2026
+- Sudowoodo from the BONUS brings Thunder Punch instead of Bullet Seed after all.
+- Absol instead of Pawniard in the MOUNTAIN reel before Norman. Pawniard would only evolve at 52.
+
+Playtest 16, 25 December 2026, no changes to single Pokemon
+- Greninja evolves at 36, Pignite at 17, Grovyle at 16 and Bisharp at 52 again, like in the real games.
+- Moves the starters had extra are gone (Acrobatics, Mud Shot, Earthquake, Focus Blast). LEARN MOVES sells them. Only Mega Sceptile keeps its changes.
+- Sudowoodo, Dusknoir and Iron Bundle have their old special moves again.
+
+Playtest 15, 25 December 2026, better automatic moves
+- A special or bought move no longer keeps a much stronger one of the same type away. Sudowoodo with Bullet Seed gets Wood Hammer now, not Slam.
+- Excadrill, Hippowdon and other Ground types get Dig when it is their only Ground attack.
+- Super Fang no longer counts as an attack for its type, Endeavor and the like come last.
+- Pokémon you already have get their new moves once, unless you changed them by hand.
+- New special moves: Sudowoodo Thunder Punch, Dusknoir Earthquake, Iron Bundle (before Wallace) Water Pulse. The old ones were weaker than what they learn anyway.
+
+Playtest 14, 25 December 2026, only bugs
+- The cards after a boss followed a pattern (silver, gold, silver, gold). Now they are random.
+- With "Best moves" off, new Pokémon know the moves of their level instead of those of level 5.
+- Moves show the right effectiveness for Mold Breaker, and the right power when you go back after switching MEGA on.
+- SUMMARY in a fight shows the real stats of your own Pokémon.
+- Giving up after you changed the stakes no longer counts as busted.
+
+Playtest 13, 25 December 2026
+- Some Pokémon switched to the other reel of their route, so one reel is for the next boss and the other one for later.
+
+Playtest 12, 25 December 2026
+- The slot machine has two reels now. Each one is a place with its own Pokémon, and you choose one for every spin.
+- Whoever you catch leaves the reel and somebody new comes in.
+
+Playtest 11, 25 December 2026
+- Fewer easy counters right before a boss: many Pokémon moved to another route. Think two bosses ahead.
+- Your rank pays coins: S 200, A 100, B 50.
+- Rare Candies are in the shop now, 100 coins each.
+
+Playtest 10
+- New Pokémon to find: Cramorant, Qwilfish, Flamigo, Phantump, Drifloon, Orthworm, Paldean Wooper and Eiscue.
+- Some old ones moved to another route, some are gone.
+- The first black machine only costs 100 coins.
+- Every new game is different now: Pokémon on the routes, bonus, prizes. Before, a new game always started the same.
+- Male Salandit can evolve, and Karrablast with a Linking Cord.
+
+Playtest 9
+- The game writes a playtest log: every catch, purchase, prize, fight and turn. Options, "Save playtest log".
+- "Write a note" puts what you noticed into the log, at that point of the run.
+- The number on a move counts the same things as on Showdown. INFO says what changes it.
+
+Playtest 7 and 8
+- Moves show their real power, like on Showdown.
+- Onix is common, Mankey is rare.
+
+Playtest 6
+- STATUS and SCOUT show which potions the boss has left.
+- The black machine never takes coins by accident.
+
+Playtest 5
+- The black machine is a real slot machine with a lever and costs 300 coins.
+
+Playtest 4
+- Brawly leads with Makuhita.
+- Phone: better buttons, the sound comes back after switching apps, no lost spins after a reload.

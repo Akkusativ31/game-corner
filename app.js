@@ -286,7 +286,7 @@ addEventListener('dragover', e => e.preventDefault());
 addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer?.files[0]; if (!f) return; if (!started) openRom(f); else if (/\.(sav|srm)$/i.test(f.name)) openSave(f); });
 
 // ---------------------------------------------------------------- options
-function options(open) { $('sheet').hidden = !open; playing = !open; keys.held = 0; mouse.held = false; if (open) snapshot(); else { soundHush(); soundStart(); } }
+function options(open) { $('sheet').hidden = !open; if (open) writing(false); playing = !open; keys.held = 0; mouse.held = false; if (open) snapshot(); else { soundHush(); soundStart(); } }
 $('menu').onclick = $('corner').onclick = () => options(true); $('close').onclick = () => options(false);
 $('sheet').onclick = e => { if (e.target === $('sheet')) options(false); };
 const showVolume = () => { const el = $('volume'), v = +el.value; soundVolume(v / 100); el.style.setProperty('--v', v / 100); el.nextElementSibling.textContent = v || 'Off'; el.setAttribute('aria-valuetext', v ? v + ' %' : 'Off'); };
@@ -297,20 +297,48 @@ if (!document.fullscreenEnabled) $('full').hidden = true;
 $('full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); options(false); };
 document.addEventListener('fullscreenchange', () => $('full').textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen');
 $('saveIn').onclick = () => pick('save');
-// The run as text for a chat: the game writes it in its own letters (src/run_text.c in the hack)
-const letters = c => c === 0 ? ' ' : c >= 0xA1 && c <= 0xAA ? String.fromCharCode(c - 0xA1 + 48) : c >= 0xBB && c <= 0xD4 ? String.fromCharCode(c - 0xBB + 65) : c >= 0xD5 && c <= 0xEE ? String.fromCharCode(c - 0xD5 + 97)
-  : { 0x1B: 'é', 0x06: 'É', 0x5B: '%', 0x5C: '(', 0x5D: ')', 0xAB: '!', 0xAC: '?', 0xAD: '.', 0xAE: '-', 0xB3: "'", 0xB4: "'", 0xB5: '♂', 0xB6: '♀', 0xB8: ',', 0xBA: '/', 0xF0: ':', 0xFE: '\n' }[c] || '';
-function runText() {
-  M._gc_ask(); let p = 0, text = '';
+// Text from the game, in its own letters: the last runs for a chat (src/run_text.c in the hack) and the log of a playtester (src/play_log.c). Notes go the other way.
+const ASK = { RUNS: 0, LOG: 1, NEXT: 2, NOTE: 255 };
+const SIGNS = { 0: ' ', 0x1B: 'é', 0x06: 'É', 0x15: 'ß', 0x2D: '&', 0x2E: '+', 0x35: '=', 0x5B: '%', 0x5C: '(', 0x5D: ')', 0xAB: '!', 0xAC: '?', 0xAD: '.', 0xAE: '-', 0xB4: "'", 0xB3: "'", 0xB1: '"', 0xB2: '"', 0xB5: '♂', 0xB6: '♀', 0xB8: ',', 0xB9: '×', 0xBA: '/', 0xF0: ':', 0xF1: 'Ä', 0xF2: 'Ö', 0xF3: 'Ü', 0xF4: 'ä', 0xF5: 'ö', 0xF6: 'ü', 0xFE: '\n' };
+const letters = c => c >= 0xA1 && c <= 0xAA ? String.fromCharCode(c - 0xA1 + 48) : c >= 0xBB && c <= 0xD4 ? String.fromCharCode(c - 0xBB + 65) : c >= 0xD5 && c <= 0xEE ? String.fromCharCode(c - 0xD5 + 97) : SIGNS[c] || '';
+const toLetter = w => /[0-9]/.test(w) ? w.charCodeAt(0) - 48 + 0xA1 : /[A-Z]/.test(w) ? w.charCodeAt(0) - 65 + 0xBB : /[a-z]/.test(w) ? w.charCodeAt(0) - 97 + 0xD5 : +(Object.keys(SIGNS).find(k => SIGNS[k] === w) ?? 0xAC);
+function ask(what) {                                                                       // null: no answer
+  M._gc_ask(what); let p = 0, text = '';
   for (let i = 0; i < 90 && !p; i++) { M._gc_frame(mouse.x | 0, mouse.y | 0, 2, mouse.cx, mouse.cy, mouse.lefts, mouse.rights, mouse.ups, mouse.downs, 0, 0); p = M._gc_answer(); }
-  if (p) for (; M.HEAPU8[p] !== 0xFF && text.length < 4000; p++) text += letters(M.HEAPU8[p]);
-  return text.trim();
+  if (!p) return null;
+  for (; M.HEAPU8[p] !== 0xFF && text.length < 4000; p++) text += letters(M.HEAPU8[p]);
+  return text;
 }
 $('copyRun').onclick = async () => {
-  const text = runText(); if (!text) return say('There is no run to copy yet.');
+  const text = ask(ASK.RUNS)?.trim(); if (!text) return say('There is no run to copy yet.');
   try { await navigator.clipboard.writeText(text); }
   catch { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); const ok = document.execCommand('copy'); t.remove(); if (!ok) return say('This browser does not let the page copy text.'); }
   options(false); say('Copied. Paste it into the chat.');
+};
+// The log: everything the game wrote down, with what the page knows on top. It only becomes a file here, nothing is sent.
+const troubles = []; addEventListener('error', e => troubles.length < 20 && troubles.push(`${e.message} (${(e.filename || '').split('/').pop()}:${e.lineno})`)); addEventListener('unhandledrejection', e => troubles.length < 20 && troubles.push(String(e.reason)));
+const two = n => String(n).padStart(2, '0'), day = d => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+function logText(now) {
+  let text = ask(ASK.RUNS), page = ask(ASK.LOG); if (text === null || page === null) return '';
+  text += '\n'; for (let i = 0; page && i < 60; i++) { text += page; page = ask(ASK.NEXT); }
+  return ['GAME CORNER, PLAYTEST LOG', `Version: ${document.body.dataset.version} (${romId || document.body.dataset.build})`, `Saved: ${day(now)} ${two(now.getHours())}:${two(now.getMinutes())}`,
+    `Played in: web page, ${isTouch() ? 'phone buttons' : 'mouse'}, ${innerWidth}x${innerHeight}`, `Browser: ${navigator.userAgent}`, ...troubles.map(t => 'Page error: ' + t), '', text].join('\n');
+}
+$('saveLog').onclick = async () => {
+  const now = new Date(), text = logText(now); if (!text) return say('There is no log yet.');
+  const file = new File(['\uFEFF' + text], `GameCorner log ${document.body.dataset.version.split(',')[0]} ${day(now)}.txt`, { type: 'text/plain' });
+  if (isTouch() && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); options(false); } catch (e) { if (e.name !== 'AbortError') download(file); } return; }
+  download(file); options(false); say('Saved. Send me the file.');
+};
+function download(file) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+const writing = on => { $('noteBox').hidden = !on; $('sheetMain').hidden = on; if (on) { $('note').value = ''; $('note').focus(); } };
+$('addNote').onclick = () => writing(true); $('noteBack').onclick = () => writing(false);
+$('noteAdd').onclick = () => {
+  const text = $('note').value.replace(/\s+/g, ' ').trim().slice(0, 180); if (!text) return $('note').focus();
+  const p = M._gc_text(); if (!p) return say('Start the game first.');
+  [...text].forEach((w, i) => M.HEAPU8[p + i] = toLetter(w)); M.HEAPU8[p + [...text].length] = 0xFF;
+  if (ask(ASK.NOTE) === null) return say('That did not work. Try again in the menu of the run.');
+  options(false); say('It is in your log.');
 };
 $('photo').onclick = () => {                                                               // what the game shows, four times as big, sharp pixels
   const c = document.createElement('canvas'); c.width = small.width * 4; c.height = small.height * 4; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(scale === 1 ? view : small, 0, 0, c.width, c.height);
@@ -328,4 +356,4 @@ window.Module = { print() {}, printErr() {}, onRuntimeInitialized: async () => {
   M = window.Module; requestAnimationFrame(frame); rom = await store.get('rom'); ready(); patch.load().catch(() => {});
 } };
 if (typeof DecompressionStream === 'undefined' || typeof WebAssembly === 'undefined') { $('open').textContent = 'Not in this browser'; status('This browser is too old for the game. A current Chrome, Edge, Firefox or Safari works.', true); }
-else { const s = document.createElement('script'); s.src = 'player.js?4168052b'; s.onerror = () => status('The player could not be loaded. Reload the page.', true); document.body.append(s); }
+else { const s = document.createElement('script'); s.src = 'player.js?330a1998'; s.onerror = () => status('The player could not be loaded. Reload the page.', true); document.body.append(s); }

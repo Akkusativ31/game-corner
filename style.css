@@ -66,3 +66,7 @@ footer a{color:#ffce4a;text-underline-offset:3px}
 .touch #said{bottom:calc(110px + env(safe-area-inset-bottom))}
 .pc #said{left:auto;right:66px;top:10px;bottom:auto;transform:none;font-size:22px;padding:7px 14px}
 @media (max-width:560px){.table{padding:24px 24px}.how dl div{grid-template-columns:104px 1fr;gap:12px}#cover{padding:20px 16px calc(24px + env(safe-area-inset-bottom))}}
+#sheet [hidden]{display:none}#noteBox label{display:block;font-size:28px}#noteBox>*+*{margin-top:14px}
+#note{display:block;width:100%;box-sizing:border-box;padding:10px 14px;border:0;border-radius:0;resize:none;font:400 24px/1.25 Jersey,system-ui,sans-serif;color:#392931;background:#fff7de;box-shadow:0 0 0 3px #181018,inset 0 4px 0 #decead;user-select:text;-webkit-user-select:text}
+#note:focus-visible{outline:3px solid #ffce4a;outline-offset:3px}.version{text-align:center;opacity:.85}
+#sheet a{color:#ffe9a8}

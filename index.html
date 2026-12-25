@@ -8,9 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#181018">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?4168052b">
+<link rel="stylesheet" href="style.css?330a1998">
 </head>
-<body class="pc" data-build="be3c7c07" data-fonts="6214900,6215412,6281460,6281972,6181620,6182132">
+<body class="pc" data-build="ee916ddd" data-fonts="6224832,6225344,6291392,6291904,6191552,6192064" data-version="Playtest 23, 25 December 2026">
 <div id="notch"></div>
 <div id="all">
  <div id="screen"><canvas id="view" width="240" height="160"></canvas>
@@ -46,27 +46,37 @@
   </dl>
   <p class="small">Arrow keys, X and Z or a controller work too, but the game is made for the mouse. It saves by itself.</p>
  </section>
- <footer><span>Playtest 8, 25 December 2026</span> <a href="credits.txt" target="_blank">Credits</a> <a href="GameCorner.bps" download>Patch for your own emulator (.bps)</a> <a href="GameCorner-mouse.lua" download>Mouse script for mGBA 0.11</a></footer>
+ <footer><span>Playtest 23, 25 December 2026</span> <a href="changes.txt" target="_blank">What's new</a> <a href="credits.txt" target="_blank">Credits</a> <a href="GameCorner.bps" download>Patch for your own emulator (.bps)</a> <a href="GameCorner-mouse.lua" download>Mouse script for mGBA 0.11</a></footer>
 </main>
 
-<div id="sheet" hidden><section class="table">
+<div id="sheet" hidden><section class="table" id="sheetMain">
  <div class="rows">
   <div class="loud"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" step="5" value="65" autocomplete="off"><output for="volume">65</output></div>
   <button class="row" id="full">Full screen</button>
+  <button class="row" id="addNote">Write a note</button>
+  <button class="row" id="saveLog">Save playtest log</button>
   <button class="row" id="copyRun">Copy my run</button>
   <button class="row" id="photo">Save a picture</button>
   <button class="row" id="saveOut">Download save</button>
   <button class="row" id="saveIn">Load a save</button>
  </div>
- <p class="small">Playtesting? "Copy my run" puts your team and who died into a text. Paste it along with what you noticed.</p>
+ <p class="small">Playtesting? Write a note whenever something is off, then save the log and send me the file. It has your runs, every fight and your notes. Nothing is sent by itself.</p>
  <button class="fight" id="close">Back to the game</button>
+ <p class="small version">Playtest 23, 25 December 2026 <a href="changes.txt" target="_blank">What's new</a></p>
+</section>
+<section class="table" id="noteBox" hidden>
+ <label for="note">What did you notice?</label>
+ <textarea id="note" rows="4" maxlength="180" enterkeyhint="done"></textarea>
+ <p class="small">The log remembers where in the run you wrote it.</p>
+ <button class="fight" id="noteAdd">Add to my log</button>
+ <button class="row" id="noteBack">Cancel</button>
 </section></div>
 <div id="said" role="status" hidden></div>
 <input id="file" type="file" hidden>
 <input id="letters" value="........" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" aria-label="Name">
-<script src="store.js?4168052b"></script>
-<script src="patch.js?4168052b"></script>
-<script src="app.js?4168052b"></script>
-<script src="touch.js?4168052b"></script>
+<script src="store.js?330a1998"></script>
+<script src="patch.js?330a1998"></script>
+<script src="app.js?330a1998"></script>
+<script src="touch.js?330a1998"></script>
 </body>
 </html>
