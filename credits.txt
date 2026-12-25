@@ -1,4 +1,13 @@
-﻿GAME CORNER: who made what
+GAME CORNER: who made what
+
+How AI was used
+- Mine: the idea, the rules, the boss teams, the design decisions and the playtesting.
+- Code: nearly all of what is new in this version was written by an AI (Claude), and so were the programs and the website. I told it what to build, played it and
+  decided what stays, changes or goes.
+- Drafts: many wild Pokémon, prices and item lists started as AI suggestions that I pick from and change. Many texts in the game are AI placeholders, I rewrite them at the end.
+- Pictures: no image generator. Pokémon, trainers and icons come from the games, the expansion and the artists below. The frames, tables, cards and machines of the menus
+  were drawn by code that the AI wrote.
+- Music: not AI, see below.
 
 Base
 - pokeemerald-expansion by RHH (Rom Hacking Hideout) and its contributors, https://github.com/rh-hideout/pokeemerald-expansion
@@ -19,6 +28,12 @@ Data
 
 Ideas
 - Emerald Rogue by Pokabbie (layout of the dex, moves for coins)
+- The nuzlocke videos of pChal (tips of the nurse, what makes an encounter good)
+- Learned from how they build routes and bosses: Renegade Platinum by Drayano, Run & Bun, Pokémon Null
+- Look or feel of single screens: Pokémon Omega Ruby and Alpha Sapphire (team), Fire Emblem (ranks, last words), League of Legends (pick one of three)
+
+Website
+- Font Jersey 15: The Soft Type Project Authors, SIL Open Font License 1.1
 
 Pokémon belongs to Nintendo, Creatures and Game Freak.
 
@@ -36,5 +51,13 @@ They play with the instruments of Pokémon Emerald and FireRed.
 - Winona: Final Fantasy V, "Battle on the Big Bridge". Music: Nobuo Uematsu. Rights: Square Enix. GBA version: SurfingKyogre
 - Wallace: Live A Live, "Megalomania". Music: Yoko Shimomura. Rights: Square Enix. GBA version: RandomWizard
 - Wally: Valkyrie Profile, "The Unfinished Battle with God Syndrome". Music: Motoi Sakuraba. Rights: tri-Ace / Square Enix. GBA version: SaXor the Nobody
+
+Also in the files, but in no fight yet (same source):
+- Golden Sun, "Fusion Dragon Battle" (Motoi Sakuraba), GBA version: MrGreen3339
+- Octopath Traveler, "Battle 2" (Yasunori Nishiki), GBA version: A Reliable Chair
+- Romancing SaGa 3, "The Last Battle" (Kenji Ito), GBA version: 7743
+- Final Fantasy VI, "The Unforgiven" (Nobuo Uematsu), GBA version: RandomWizard
+- Final Fantasy IX, "Boss Battle" (Nobuo Uematsu), GBA version: A Reliable Chair
+- Mother 3, "Master Porky's Theme" (Shogo Sakai), GBA version: MrGreen3339
 
 All songs belong to their composers and companies. This is a free fan project, not made or approved by any of them.

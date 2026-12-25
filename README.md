@@ -21,5 +21,5 @@ In every other emulator and on a real GBA the game plays with buttons.
 The version stands on the start page of the game, [changes.txt](changes.txt) says what is new. If something is off, write a note (Esc or the menu button, "Write a note").
 When you are done, "Save playtest log" gives you a text file with your runs, every fight and your notes. Send me that file. Nothing is sent by itself.
 
-This is a playtest version. The boss teams and the design are mine, the code was made with a lot of help from AI.
-Who made what: [credits.txt](credits.txt). Pokémon belongs to Nintendo, Creatures and Game Freak. This is a free fan project.
+This is a playtest version. The idea, the rules and the boss teams are mine, nearly all of the new code was written by an AI (Claude) that I direct.
+No image generator was used. Details and everybody else who made something: [credits.txt](credits.txt). Pokémon belongs to Nintendo, Creatures and Game Freak. This is a free fan project.
