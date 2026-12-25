@@ -2,6 +2,7 @@ GAME CORNER: who made what
 
 Why this exists
 - I made this for myself, because I got frustrated by everything between the bosses of a nuzlocke. So there is only that: get a team, scout, fight.
+- What I'm most proud of: playing a GBA game with only the mouse, and the casino (slot machines for your team, the gamble table, the trash can with the starters). Both were my ideas.
 - I'm not a pro nuzlocker and never finished anything like Run & Bun. The difficulty I'm aiming for is Renegade Platinum.
 
 What is done and what isn't
@@ -14,6 +15,7 @@ How AI was used
 - I don't like AI slop. What I want from AI is a tool to code the crazy features, and everything else is supposed to be mine in the end.
 - Code: nearly all of what is new in this version was written by an AI (Claude), and so were the programs and the website. I tell it what to build, play it and decide what stays.
 - Not only code yet: the placeholder texts, many first suggestions for encounters, prices and items, and the frames and tables of the menus (drawn by code that the AI wrote).
+- Ideas: the big ones are mine. Some details were suggestions of the AI that I picked, like two reels per route.
 - No image generator. Pokémon, trainers and icons come from the games, the expansion and the artists below.
 - Music: not AI, see below.
 
