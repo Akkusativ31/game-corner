@@ -1,0 +1,40 @@
+﻿GAME CORNER: who made what
+
+Base
+- pokeemerald-expansion by RHH (Rom Hacking Hideout) and its contributors, https://github.com/rh-hideout/pokeemerald-expansion
+- pokeemerald by pret, https://github.com/pret/pokeemerald
+
+Protagonists drawn by fans, recolored for this hack
+- Ethan: hyo (Team Aqua's Asset Repo)
+- Lucas and Dawn: Lhea (Team Aqua's Asset Repo)
+- Brendan and May from Omega Ruby: walking by Kasen, front by Hyo-Oppa, back by Solo993, edited by KyuZee (Team Aqua's Asset Repo)
+- Team Aqua's Asset Repo: https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo
+
+Program
+- mGBA by Jeffrey Pfau, Mozilla Public License 2.0, source: https://github.com/mgba-emu/mgba
+- zlib by Jean-loup Gailly and Mark Adler
+
+Data
+- Move lists of Pokémon Champions: Pokémon Showdown (MIT license), https://github.com/smogon/pokemon-showdown
+
+Ideas
+- Emerald Rogue by Pokabbie (layout of the dex, moves for coins)
+
+Pokémon belongs to Nintendo, Creatures and Game Freak.
+
+Music of the boss fights
+
+The songs come from other games. The GBA versions are by people of the Fire Emblem hacking community, from the public
+FE-Repo-Music, https://github.com/Klokinator/FE-Repo-Music (free to use with credit). The names are the ones in the file names there.
+They play with the instruments of Pokémon Emerald and FireRed.
+
+- Roxanne: Golden Sun, "Saturos Battle". Music: Motoi Sakuraba. Rights: Camelot / Nintendo. GBA version: Tristan Hollow
+- Brawly: Chrono Trigger, "Boss Battle 1". Music: Noriko Matsueda, arranged by Nobuo Uematsu. Rights: Square Enix. GBA version: SurfingKyogre
+- Wattson: Mother 3, "Unfounded Revenge". Music: Shogo Sakai. Rights: HAL Laboratory / Nintendo. GBA version: Sme
+- Flannery: Xenoblade Chronicles, "You Will Know Our Names". Music: ACE+ (Kenji Hiramatsu). Rights: Monolith Soft / Nintendo. GBA version: SurfingKyogre
+- Norman: Persona 4, "I'll Face Myself -Battle-". Music: Shoji Meguro. Rights: Atlus / Sega. GBA version: SurfingKyogre
+- Winona: Final Fantasy V, "Battle on the Big Bridge". Music: Nobuo Uematsu. Rights: Square Enix. GBA version: SurfingKyogre
+- Wallace: Live A Live, "Megalomania". Music: Yoko Shimomura. Rights: Square Enix. GBA version: RandomWizard
+- Wally: Valkyrie Profile, "The Unfinished Battle with God Syndrome". Music: Motoi Sakuraba. Rights: tri-Ace / Square Enix. GBA version: SaXor the Nobody
+
+All songs belong to their composers and companies. This is a free fan project, not made or approved by any of them.

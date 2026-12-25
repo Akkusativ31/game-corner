@@ -1,0 +1,58 @@
+/* ---- the picture of the game, and what is around it on a phone */
+*{box-sizing:border-box;min-width:0;min-height:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#181018;color:#fff7de;color-scheme:dark;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;padding:0;background:none;touch-action:none}
+[hidden]{display:none!important}
+#notch{position:fixed;top:0;height:env(safe-area-inset-top);width:env(safe-area-inset-bottom);visibility:hidden}
+#all{position:fixed;inset:0;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#screen{position:relative;background:#000;overflow:hidden;touch-action:none}#screen canvas{display:block}
+#arrow{position:absolute;left:0;top:0;width:22px;height:30px;pointer-events:none}
+#deck{position:absolute;inset:0;touch-action:none}
+#letters{position:fixed;left:0;top:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none}
+.pc #deck,.touch #desk{display:none}
+@media (orientation:landscape){
+ .touch #deck{display:none}.touch #all{display:grid;grid-template:1fr/1fr auto}.touch #screen{height:100%;display:grid;place-items:center}
+ .touch #desk{display:block;width:116px;background:#29735a;box-shadow:inset 3px 0 0 #181018,inset 6px 0 0 #7b4229,inset 8px 0 0 #b57329}
+ #keys{height:100%;display:grid;justify-items:center;align-content:space-between;padding:14px 8px calc(16px + env(safe-area-inset-bottom)) 14px}
+ .key{touch-action:none;display:grid;place-items:center;min-width:94px;min-height:76px}.key img{display:block;width:auto;height:60px;image-rendering:pixelated;pointer-events:none}#back img{width:94px;height:auto}.key.on{transform:translateY(3px)}
+}
+
+/* ---- PC: nothing but the picture and a small button in the corner */
+@font-face{font-family:Jersey;src:url(img/jersey15.woff2) format("woff2");font-display:block}
+.pc #all{display:block}
+.pc #desk,.pc #arrow{display:none!important}
+.pc #screen{position:absolute;inset:0;height:auto!important;width:auto;display:block;cursor:default}
+.pc #screen canvas{position:absolute;image-rendering:pixelated}
+.pc #screen.hand{cursor:none}
+#corner{display:none}
+.pc #corner{display:grid;place-items:center;position:absolute;right:10px;top:10px;width:44px;height:40px;color:#fff7de;opacity:.45;background:#4a2118;box-shadow:0 0 0 2px #181018,inset 0 0 0 2px #b57329}
+.pc #corner:hover,.pc #corner:focus-visible{opacity:1}
+.pc #corner.away{display:none}
+
+/* ---- Everything around the game: the felt, wood and paper of its own menus on the carpet of the room */
+#cover,#sheet{position:fixed;inset:0;z-index:5;font:400 22px/1.25 Jersey,system-ui,sans-serif;color:#fff7de;user-select:text;-webkit-user-select:text}
+#cover{overflow:auto;background:linear-gradient(rgba(58,22,18,.62),rgba(58,22,18,.62)),#d65231 url(img/carpet.png) 50% 0/48px 48px;image-rendering:pixelated;display:grid;grid-auto-rows:max-content;justify-items:center;align-content:start;gap:32px;padding:40px 20px 32px}
+.table{position:relative;width:min(100%,620px);padding:28px 32px;background:#29735a;box-shadow:0 0 0 4px #181018,inset 0 0 0 8px #7b4229,inset 0 0 0 10px #4a2118,inset 0 0 0 12px #318463,0 12px 0 4px rgba(24,16,24,.45)}
+.table p{margin:0}.table>*+*{margin-top:18px!important}
+.table h1{margin:0;line-height:0}.table h1 img{width:512px;max-width:100%;height:auto;image-rendering:pixelated}
+.small{font-size:19px;color:#d5e8d2}.small.wrong{color:#181018;background:#ffce4a;padding:8px 12px}
+.fight,.row{display:block;width:100%;min-height:60px;padding:8px 20px;font-size:30px;cursor:pointer;touch-action:manipulation}
+.fight{color:#fff;background:#e73939;box-shadow:0 0 0 3px #181018,inset 0 3px 0 #ff8c7b,inset 0 -5px 0 #8c1829}
+.fight:hover{background:#f75252}.fight:active{box-shadow:0 0 0 3px #181018,inset 0 5px 0 #8c1829}
+.fight:disabled{background:#8a6a5e;box-shadow:0 0 0 3px #181018,inset 0 -5px 0 #5a2921;cursor:default}
+.row{color:#392931;background:#fff7de;box-shadow:0 0 0 3px #181018,inset 0 -5px 0 #decead;font-size:26px;min-height:52px}
+.row:hover{background:#ffe9a8}.row:active{box-shadow:0 0 0 3px #181018,inset 0 5px 0 #decead}
+:focus-visible{outline:4px solid #ffce4a;outline-offset:4px}
+.shots{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:20px;max-width:1240px}
+.shots img{display:block;width:min(100%,480px);height:auto;image-rendering:pixelated;box-shadow:0 0 0 4px #181018,0 10px 0 4px rgba(24,16,24,.45)}
+.how dl{margin:0;display:grid;gap:6px}.how dl div{display:grid;grid-template-columns:120px 1fr;gap:16px}.how dt{color:#ffce4a}.how dd{margin:0}
+footer{position:relative;display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:center;padding:8px 18px;background:#4a2118;box-shadow:0 0 0 4px #181018;font-size:19px}
+footer a{color:#ffce4a;text-underline-offset:3px}
+#sheet{display:flex;overflow:auto;padding:20px 16px;background:rgba(24,16,24,.72)}#sheet .table{width:min(100%,480px);margin:auto}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rows .row{padding:6px 8px}
+@media (max-width:380px){.rows .row{font-size:21px}#sheet .table{padding:22px 20px}}
+@media (max-height:460px){#sheet{padding:8px}#sheet .table{padding:20px 22px;width:min(100%,560px)}.rows{grid-template-columns:1fr 1fr 1fr}#sheet .table>*+*{margin-top:12px!important}}
+#said{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);z-index:9;font:400 24px/1.2 Jersey,system-ui,sans-serif;background:#fff7de;color:#392931;padding:10px 18px;max-width:86vw;text-align:center;box-shadow:0 0 0 3px #181018,inset 0 0 0 3px #b57329}
+.touch #said{bottom:calc(110px + env(safe-area-inset-bottom))}
+.pc #said{left:auto;right:66px;top:10px;bottom:auto;transform:none;font-size:22px;padding:7px 14px}
+@media (max-width:560px){.table{padding:24px 24px}.how dl div{grid-template-columns:104px 1fr;gap:12px}#cover{padding:20px 16px calc(24px + env(safe-area-inset-bottom))}}
