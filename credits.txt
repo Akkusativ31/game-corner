@@ -1,12 +1,20 @@
 GAME CORNER: who made what
 
+Why this exists
+- I made this for myself, because I got frustrated by everything between the bosses of a nuzlocke. So there is only that: get a team, scout, fight.
+- I'm not a pro nuzlocker and never finished anything like Run & Bun. The difficulty I'm aiming for is Renegade Platinum.
+
+What is done and what isn't
+- All bosses are designed by me, except Wally. His team is a placeholder.
+- The encounters will change a lot. I pick them, but many are still AI suggestions I haven't replaced yet.
+- The texts are mostly placeholders. I rewrite them at the end.
+- The menus work, but they are only functional right now. Maybe I replace them by hand later.
+
 How AI was used
-- Mine: the idea, the rules, the boss teams, the design decisions and the playtesting.
-- Code: nearly all of what is new in this version was written by an AI (Claude), and so were the programs and the website. I told it what to build, played it and
-  decided what stays, changes or goes.
-- Drafts: many wild Pokémon, prices and item lists started as AI suggestions that I pick from and change. Many texts in the game are AI placeholders, I rewrite them at the end.
-- Pictures: no image generator. Pokémon, trainers and icons come from the games, the expansion and the artists below. The frames, tables, cards and machines of the menus
-  were drawn by code that the AI wrote.
+- I don't like AI slop. What I want from AI is a tool to code the crazy features, and everything else is supposed to be mine in the end.
+- Code: nearly all of what is new in this version was written by an AI (Claude), and so were the programs and the website. I tell it what to build, play it and decide what stays.
+- Not only code yet: the placeholder texts, many first suggestions for encounters, prices and items, and the frames and tables of the menus (drawn by code that the AI wrote).
+- No image generator. Pokémon, trainers and icons come from the games, the expansion and the artists below.
 - Music: not AI, see below.
 
 Base
