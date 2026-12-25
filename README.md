@@ -7,5 +7,14 @@ A nuzlocke boss rush for Pokémon Emerald, played with the mouse.
 You need your own ROM of Pokémon Emerald (English). The page patches it in your browser, it never leaves your device.
 There is no ROM in here, only the patch (`GameCorner.bps`).
 
+## In mGBA, with the mouse
+
+1. Patch your ROM with [GameCorner.bps](GameCorner.bps) (for example with [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/)) and open it in [mGBA 0.11](https://mgba.io/downloads.html) or newer.
+2. In mGBA: Tools > Scripting... > File > Load script... and pick [GameCorner-mouse.lua](GameCorner-mouse.lua).
+
+To have it always on: Tools > Scripting... > File > Edit autorun scripts... > Add, then restart mGBA.
+Back is a press on the wheel (or the side button), because mGBA opens its own menu with a right click.
+In every other emulator and on a real GBA the game plays with buttons.
+
 This is a playtest version. The boss teams and the design are mine, the code was made with a lot of help from AI.
 Who made what: [credits.txt](credits.txt). Pokémon belongs to Nintendo, Creatures and Game Freak. This is a free fan project.
