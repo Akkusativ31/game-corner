@@ -303,4 +303,4 @@ window.Module = { print() {}, printErr() {}, onRuntimeInitialized: async () => {
   M = window.Module; requestAnimationFrame(frame); rom = await store.get('rom'); ready(); patch.load().catch(() => {});
 } };
 if (typeof DecompressionStream === 'undefined' || typeof WebAssembly === 'undefined') { $('open').textContent = 'Not in this browser'; status('This browser is too old for the game. A current Chrome, Edge, Firefox or Safari works.', true); }
-else { const s = document.createElement('script'); s.src = 'player.js?5e9d4e0a'; s.onerror = () => status('The player could not be loaded. Reload the page.', true); document.body.append(s); }
+else { const s = document.createElement('script'); s.src = 'player.js?0ad7f4c7'; s.onerror = () => status('The player could not be loaded. Reload the page.', true); document.body.append(s); }
