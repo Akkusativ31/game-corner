@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?7db52358">
+<link rel="stylesheet" href="style.css?5e9d4e0a">
 </head>
-<body class="pc" data-build="7db52358">
+<body class="pc" data-build="d128107b">
 <div id="notch"></div>
 <div id="all">
  <div id="screen"><canvas id="view" width="240" height="160"></canvas>
@@ -45,12 +45,12 @@
   </dl>
   <p class="small">Arrow keys, X and Z or a controller work too, but the game is made for the mouse. It saves by itself.</p>
  </section>
- <footer><span>Playtest 1, 25 December 2026</span> <a href="credits.txt" target="_blank">Credits</a> <a href="GameCorner.bps" download>Patch for your own emulator (.bps)</a></footer>
+ <footer><span>Playtest 2, 25 December 2026</span> <a href="credits.txt" target="_blank">Credits</a> <a href="GameCorner.bps" download>Patch for your own emulator (.bps)</a></footer>
 </main>
 
 <div id="sheet" hidden><section class="table">
  <div class="rows">
-  <button class="row" id="sound">Sound: on</button>
+  <div class="loud"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" step="5" value="65" autocomplete="off"><output for="volume">65</output></div>
   <button class="row" id="full">Full screen</button>
   <button class="row" id="copyRun">Copy my run</button>
   <button class="row" id="photo">Save a picture</button>
@@ -63,9 +63,9 @@
 <div id="said" role="status" hidden></div>
 <input id="file" type="file" hidden>
 <input id="letters" value="........" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" aria-label="Name">
-<script src="store.js?7db52358"></script>
-<script src="patch.js?7db52358"></script>
-<script src="app.js?7db52358"></script>
-<script src="touch.js?7db52358"></script>
+<script src="store.js?5e9d4e0a"></script>
+<script src="patch.js?5e9d4e0a"></script>
+<script src="app.js?5e9d4e0a"></script>
+<script src="touch.js?5e9d4e0a"></script>
 </body>
 </html>

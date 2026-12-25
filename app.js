@@ -62,14 +62,15 @@ function draw() {
 }
 
 // ---------------------------------------------------------------- sound: small pieces, one behind the other
-const sound = { on: true, ctx: null, next: 0 };
+const sound = { ctx: null, out: null, next: 0, volume: 0, past: [], again: null };
 function soundStart() {
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
-  if (!sound.ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; try { sound.ctx = new A({ latencyHint: 'interactive' }); } catch { return; } }
+  if (!sound.ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; try { sound.ctx = new A({ latencyHint: 'interactive' }); } catch { return; }
+    sound.out = sound.ctx.createGain(); sound.out.gain.value = sound.volume ** 2; sound.out.connect(sound.ctx.destination); }
   if (sound.ctx.state !== 'running') sound.ctx.resume().catch(() => {});
 }
 function soundRate() {
-  const a = sound.ctx; if (!sound.on || !a || a.state !== 'running') return 0;
+  const a = sound.ctx; if (!a || a.state !== 'running') return 0;
   const ahead = sound.next - a.currentTime;                                                // keep about 60 ms in the pipe
   return a.sampleRate * (1 - clamp((ahead - .06) * .1, -.006, .006));
 }
@@ -80,8 +81,23 @@ function soundPiece(n) {
   if (sound.next > now + .2) return;                                                       // too much delay: skip a bit
   const b = a.createBuffer(2, n, a.sampleRate), l = b.getChannelData(0), r = b.getChannelData(1), p = M._gc_sound() >> 1, s = M.HEAP16;
   for (let i = 0; i < n; i++) { l[i] = s[p + i * 2] / 32768; r[i] = s[p + i * 2 + 1] / 32768; }
-  const q = a.createBufferSource(); q.buffer = b; q.connect(a.destination); q.start(sound.next); sound.next += n / a.sampleRate;
+  const q = a.createBufferSource(); q.buffer = b; q.connect(sound.out); q.start(sound.next); sound.next += n / a.sampleRate;
+  if (sound.past.push(b) > 120) sound.past.shift();
 }
+function soundVolume(v) {                                                                  // 0 to 1, squared, so that every step of the slider sounds the same size
+  sound.volume = v; if (sound.ctx) sound.out.gain.setTargetAtTime(v * v, sound.ctx.currentTime, .007);   // there within 20 ms, no click
+}
+// The game stands still behind the options. Its last two seconds play again while the slider moves, so you hear how loud it will be.
+function soundAgain() {
+  const a = sound.ctx; if (!a || !sound.past.length) return;
+  if (!sound.again) {
+    const n = sound.past.reduce((s, p) => s + p.length, 0), b = a.createBuffer(2, n, a.sampleRate), soft = Math.min(n >> 1, a.sampleRate * .02 | 0);
+    for (const c of [0, 1]) { const d = b.getChannelData(c); let o = 0; for (const p of sound.past) { d.set(p.getChannelData(c), o); o += p.length; } for (let i = 0; i < soft; i++) { d[i] *= i / soft; d[n - 1 - i] *= i / soft; } }
+    const q = a.createBufferSource(), g = a.createGain(); q.buffer = b; q.loop = true; q.connect(g); g.connect(sound.out); q.start(); sound.again = { q, g };
+  }
+  clearTimeout(soundAgain.t); soundAgain.t = setTimeout(soundHush, 900);
+}
+function soundHush() { const s = sound.again; if (!s) return; const t = sound.ctx.currentTime; s.g.gain.setTargetAtTime(0, t, .007); s.q.stop(t + .05); sound.again = null; }
 
 // ---------------------------------------------------------------- the clock
 let last = 0, debt = 0;
@@ -222,7 +238,7 @@ async function start() {
   const snap = await store.get('snapshot');                                                 // never across two versions of the game
   if (snap && new TextDecoder().decode(snap.subarray(0, 16)).trim() === romId) { const p = toHeap(snap.subarray(16)); M._gc_restore(p, snap.length - 16); M._gc_free(p); }
   started = playing = true; $('cover').hidden = true; document.title = 'Game Corner'; fit();
-  if (!isTouch()) say('Esc: sound, full screen, save file', 4000);
+  if (!isTouch()) say('Esc: volume, full screen, save file', 4000);
   setInterval(() => { if (playing) keepSave(false); }, 1000); setInterval(() => { if (playing) snapshot(); }, 30000);
   navigator.storage?.persist?.().catch(() => {});
 }
@@ -245,11 +261,13 @@ addEventListener('dragover', e => e.preventDefault());
 addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer?.files[0]; if (!f) return; if (!started) openRom(f); else if (/\.(sav|srm)$/i.test(f.name)) openSave(f); });
 
 // ---------------------------------------------------------------- options
-function options(open) { $('sheet').hidden = !open; playing = !open; keys.held = 0; mouse.held = false; if (open) snapshot(); else soundStart(); }
+function options(open) { $('sheet').hidden = !open; playing = !open; keys.held = 0; mouse.held = false; if (open) snapshot(); else { soundHush(); soundStart(); } }
 $('menu').onclick = $('corner').onclick = () => options(true); $('close').onclick = () => options(false);
 $('sheet').onclick = e => { if (e.target === $('sheet')) options(false); };
-$('sound').onclick = () => { sound.on = !sound.on; $('sound').textContent = 'Sound: ' + (sound.on ? 'on' : 'off'); try { localStorage.gcSound = sound.on ? 1 : 0; } catch {} };
-try { if (localStorage.gcSound === '0') $('sound').click(); } catch {}
+const showVolume = () => { const el = $('volume'), v = +el.value; soundVolume(v / 100); el.style.setProperty('--v', v / 100); el.nextElementSibling.textContent = v || 'Off'; el.setAttribute('aria-valuetext', v ? v + ' %' : 'Off'); };
+$('volume').oninput = () => { showVolume(); soundAgain(); try { localStorage.gcVolume = $('volume').value; } catch {} };
+try { const v = localStorage.gcVolume ?? (localStorage.gcSound === '0' ? 0 : NaN); if (v >= 0) $('volume').value = v; } catch {}   // gcSound: the on/off button of Playtest 1
+showVolume();
 if (!document.fullscreenEnabled) $('full').hidden = true;
 $('full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); options(false); };
 document.addEventListener('fullscreenchange', () => $('full').textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen');
@@ -285,4 +303,4 @@ window.Module = { print() {}, printErr() {}, onRuntimeInitialized: async () => {
   M = window.Module; requestAnimationFrame(frame); rom = await store.get('rom'); ready(); patch.load().catch(() => {});
 } };
 if (typeof DecompressionStream === 'undefined' || typeof WebAssembly === 'undefined') { $('open').textContent = 'Not in this browser'; status('This browser is too old for the game. A current Chrome, Edge, Firefox or Safari works.', true); }
-else { const s = document.createElement('script'); s.src = 'player.js'; s.onerror = () => status('The player could not be loaded. Reload the page.', true); document.body.append(s); }
+else { const s = document.createElement('script'); s.src = 'player.js?5e9d4e0a'; s.onerror = () => status('The player could not be loaded. Reload the page.', true); document.body.append(s); }
