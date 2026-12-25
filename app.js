@@ -9,6 +9,10 @@ const say = (text, ms = 2600) => { $('said').textContent = text; $('said').hidde
 // ---------------------------------------------------------------- PC or phone: whatever was used last
 const isTouch = () => document.body.classList.contains('touch');
 function device(touching) { if (touching === isTouch()) return; document.body.className = touching ? 'touch' : 'pc'; mouse.held = false; if (started) fit(); }
+// Safari colors its two bars like the page behind them. While the game runs on a phone that is the wood around the table. Newer versions look at
+// what is fixed to the edges, older ones at the page or at theme-color, so all of them get it. The start page leaves its carpet color behind otherwise.
+const WOOD = '#4a2118';
+function bars() { const color = isTouch() ? WOOD : ''; for (const el of [document.documentElement, document.body, $('all'), $('cover')]) el.style.backgroundColor = color; document.querySelector('meta[name=theme-color]').content = color || '#181018'; }
 
 // ---------------------------------------------------------------- mouse of the game
 const mouse = { x: 120, y: 60, inside: false, held: false, cx: 0, cy: 0, lefts: 0, rights: 0, ups: 0, downs: 0 };
@@ -25,6 +29,7 @@ let scale = 0, unit = 1;
 const more = { x: 0, top: 0, below: 0 };
 function fit() {
   if (document.activeElement === $('letters')) return;                                      // the keyboard of the phone covers the table for a moment, nothing moves
+  bars();
   if (!isTouch()) return fitPC();
   const box = $('screen'); let w, u;
   if (innerHeight > innerWidth) {                                                           // upright: the picture on top, the table with the big buttons below (touch.js)
@@ -55,6 +60,7 @@ function size(k) {
 }
 function draw() {
   const p = M._gc_picture(), w = small.width, h = small.height, c = scale === 1 ? ctx : sctx; c.putImageData(new ImageData(new Uint8ClampedArray(M.HEAPU8.buffer, p, w * h * 4), w, h), 0, 0);
+  if (more.top && isTouch()) touch.strip(c, w);
   if (scale > 1) ctx.drawImage(small, 0, 0, w * scale, h * scale);
   const hand = M._gc_hand(); $('screen').classList.toggle('hand', !!(hand || pad.used) && mouse.inside);   // the game draws its own hand in the boxes
   const show = arrow.on && !hand; $('arrow').toggleAttribute('hidden', !show);
@@ -62,13 +68,29 @@ function draw() {
 }
 
 // ---------------------------------------------------------------- sound: small pieces, one behind the other
-const sound = { ctx: null, out: null, next: 0, volume: 0, past: [], again: null };
+const sound = { ctx: null, out: null, next: 0, volume: 0, past: [], again: null, away: false, clock: 0, since: 0 };
 function soundStart() {
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
   if (!sound.ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; try { sound.ctx = new A({ latencyHint: 'interactive' }); } catch { return; }
-    sound.out = sound.ctx.createGain(); sound.out.gain.value = sound.volume ** 2; sound.out.connect(sound.ctx.destination); }
+    sound.out = sound.ctx.createGain(); sound.out.gain.value = sound.volume ** 2; sound.out.connect(sound.ctx.destination); sound.next = 0; sound.since = performance.now(); }
   if (sound.ctx.state !== 'running') sound.ctx.resume().catch(() => {});
 }
+// An iPhone takes the sound away when you leave the page (another app, another tab, a call) and often gives a dead one back: it says it runs, but nothing is heard,
+// or it never starts again. So the first tap after that builds it new. Only a lifted finger, a click or a key may do that, a finger that just went down not.
+function soundDead() {
+  const a = sound.ctx, now = performance.now(); if (!a) return false;
+  if (a.state === 'running' && a.currentTime !== sound.clock) { sound.clock = a.currentTime; sound.since = now; }
+  return now - sound.since > 700;
+}
+function soundWake() {
+  if (!started || !playing) return;
+  if (sound.ctx && (sound.away && isTouch() || soundDead())) {
+    const old = sound.ctx, out = sound.out; sound.ctx = sound.out = sound.again = null; sound.past = [];
+    try { out.gain.setTargetAtTime(0, old.currentTime, .004); } catch {} setTimeout(() => old.close?.().catch(() => {}), 60);
+  }
+  sound.away = false; soundStart();
+}
+for (const t of ['touchend', 'pointerup', 'click', 'keydown']) addEventListener(t, soundWake, true);
 function soundRate() {
   const a = sound.ctx; if (!a || a.state !== 'running') return 0;
   const ahead = sound.next - a.currentTime;                                                // keep about 60 ms in the pipe
@@ -97,7 +119,7 @@ function soundAgain() {
   }
   clearTimeout(soundAgain.t); soundAgain.t = setTimeout(soundHush, 900);
 }
-function soundHush() { const s = sound.again; if (!s) return; const t = sound.ctx.currentTime; s.g.gain.setTargetAtTime(0, t, .007); s.q.stop(t + .05); sound.again = null; }
+function soundHush() { const s = sound.again; if (!s || !sound.ctx) return; const t = sound.ctx.currentTime; s.g.gain.setTargetAtTime(0, t, .007); s.q.stop(t + .05); sound.again = null; }
 
 // ---------------------------------------------------------------- the clock
 let last = 0, debt = 0;
@@ -112,7 +134,7 @@ function frame(now) {
     debt--; any = true;
     soundPiece(M._gc_frame(mouse.x | 0, mouse.y | 0, (mouse.held ? 1 : 0) | (mouse.inside ? 0 : 2), mouse.cx, mouse.cy, mouse.lefts, mouse.rights, mouse.ups, mouse.downs, held, soundRate()));
   }
-  if (any) { draw(); touch.look(); }
+  if (any) { draw(); touch.look(); } soundDead();
 }
 
 // ---------------------------------------------------------------- the mouse of the PC
@@ -214,12 +236,15 @@ document.addEventListener('touchmove', e => { if (!e.target.closest('#cover,#she
 const bytes = p => M.HEAPU8.slice(p, p + M._gc_size());
 const toHeap = u8 => { const p = M._gc_alloc(u8.length); M.HEAPU8.set(u8, p); return p; };
 let savedSum = 0, seenSum = 0;
-async function keepSave(force) { const s = M._gc_saveSum(); if (s === savedSum || (!force && s !== seenSum)) { seenSum = s; return; } savedSum = seenSum = s; await store.put('GameCorner.sav', bytes(M._gc_save())); }
-let snapping = false;
-async function snapshot() {                                                                // so a closed tab goes on where it was
-  if (!started || snapping) return; snapping = true;
-  try { await keepSave(true); const p = M._gc_state(); if (p) { const s = bytes(p), out = new Uint8Array(s.length + 16); out.set(new TextEncoder().encode(romId.padEnd(16)).subarray(0, 16)); out.set(s, 16); await store.put('snapshot', out); } } finally { snapping = false; }
+// A snapshot of the running game, so a closed tab goes on where it was. It always goes into the browser together with the save, and knows which save it belongs to:
+// an older one would throw you back to before you saved.
+const mark = sum => romId.slice(0, 8).padEnd(8) + (sum >>> 0).toString(16).padStart(8, '0');
+async function snapshot() {
+  if (!started) return; const sum = savedSum = seenSum = M._gc_saveSum(), files = { 'GameCorner.sav': bytes(M._gc_save()) }, p = M._gc_state();
+  if (p) { const s = bytes(p), out = new Uint8Array(s.length + 16); out.set(new TextEncoder().encode(mark(sum))); out.set(s, 16); files.snapshot = out; }
+  await store.putAll(files);
 }
+function keepSave() { const s = M._gc_saveSum(); if (s !== savedSum && s === seenSum) snapshot(); seenSum = s; }   // the game has saved: 0.2 seconds later it is in the browser
 
 // ---------------------------------------------------------------- from the ROM to the game
 let rom = null;
@@ -231,15 +256,15 @@ async function start() {
   try { game = await patch.game(rom); }
   catch (e) { console.error(e); status(e === 'result' || e === 'rom' || e === 'patch' ? 'The patch did not fit. Reload the page and try again.' : 'The game could not be loaded. Check your connection and try again.', true); $('open').disabled = false; $('open').textContent = 'Try again'; return; }
   finally { clearInterval(wait); }
-  const size = M._gc_unpack(toHeap(game), game.length); romId = document.body.dataset.build;
+  const size = M._gc_unpack(toHeap(game), game.length); romId = document.body.dataset.build; touch.font(game);
   const save = await store.get('GameCorner.sav');
   if (!size || !M._gc_start(size, save ? toHeap(save) : 0, save ? save.length : 0)) return status('The game could not be started. Reload the page and try again.', true);
   savedSum = seenSum = M._gc_saveSum();
-  const snap = await store.get('snapshot');                                                 // never across two versions of the game
-  if (snap && new TextDecoder().decode(snap.subarray(0, 16)).trim() === romId) { const p = toHeap(snap.subarray(16)); M._gc_restore(p, snap.length - 16); M._gc_free(p); }
+  const snap = await store.get('snapshot');                                                 // never across two versions of the game, never older than the save
+  if (snap && new TextDecoder().decode(snap.subarray(0, 16)) === mark(savedSum)) { const p = toHeap(snap.subarray(16)); M._gc_restore(p, snap.length - 16); M._gc_free(p); }
   started = playing = true; $('cover').hidden = true; document.title = 'Game Corner'; fit();
   if (!isTouch()) say('Esc: volume, full screen, save file', 4000);
-  setInterval(() => { if (playing) keepSave(false); }, 1000); setInterval(() => { if (playing) snapshot(); }, 30000);
+  setInterval(() => { if (playing) keepSave(); }, 100); setInterval(() => { if (playing) snapshot(); }, 10000);
   navigator.storage?.persist?.().catch(() => {});
 }
 async function openRom(file) {
@@ -291,10 +316,10 @@ $('photo').onclick = () => {                                                    
   const c = document.createElement('canvas'); c.width = small.width * 4; c.height = small.height * 4; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(scale === 1 ? view : small, 0, 0, c.width, c.height);
   c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'GameCorner.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }); options(false);
 };
-$('saveOut').onclick = async () => {
-  await keepSave(true); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes(M._gc_save())], { type: 'application/octet-stream' })); a.download = 'GameCorner.sav'; a.click();
+$('saveOut').onclick = () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes(M._gc_save())], { type: 'application/octet-stream' })); a.download = 'GameCorner.sav'; a.click();
 };
-document.addEventListener('visibilitychange', () => { if (document.hidden) { snapshot(); sound.ctx?.suspend(); } else { last = 0; debt = 0; sound.next = 0; if (sound.ctx) soundStart(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { snapshot(); sound.away = true; sound.ctx?.suspend(); } else { last = 0; debt = 0; sound.next = 0; sound.since = performance.now(); if (sound.ctx) soundStart(); } });
 addEventListener('pagehide', snapshot); addEventListener('resize', () => { if (started) fit(); });
 
 // ---------------------------------------------------------------- go
@@ -303,4 +328,4 @@ window.Module = { print() {}, printErr() {}, onRuntimeInitialized: async () => {
   M = window.Module; requestAnimationFrame(frame); rom = await store.get('rom'); ready(); patch.load().catch(() => {});
 } };
 if (typeof DecompressionStream === 'undefined' || typeof WebAssembly === 'undefined') { $('open').textContent = 'Not in this browser'; status('This browser is too old for the game. A current Chrome, Edge, Firefox or Safari works.', true); }
-else { const s = document.createElement('script'); s.src = 'player.js?0ad7f4c7'; s.onerror = () => status('The player could not be loaded. Reload the page.', true); document.body.append(s); }
+else { const s = document.createElement('script'); s.src = 'player.js?6dd72696'; s.onerror = () => status('The player could not be loaded. Reload the page.', true); document.body.append(s); }

@@ -13,6 +13,7 @@ const store = (() => {
   return {
     async get(name) { return (await run('readonly', s => s.get(name))) ?? memory.get(name) ?? null; },
     async put(name, bytes) { memory.set(name, bytes); await run('readwrite', s => s.put(bytes, name)); },
+    async putAll(files) { await run('readwrite', s => { let q; for (const n in files) { memory.set(n, files[n]); q = s.put(files[n], n); } return q; }); },   // all of them or none
     async drop(name) { memory.delete(name); await run('readwrite', s => s.delete(name)); },
   };
 })();
