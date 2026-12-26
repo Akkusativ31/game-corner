@@ -3,6 +3,21 @@
 The version stands on the start page of the game, in the OPTION of the run menu and in your playtest log.
 
 
+Playtest 29, 26 December 2026
+- The intro has its real texts now.
+
+Playtest 28, 26 December 2026
+- Better odds at the gamble table: about one in three if you put in a few Pokémon, a bit less for a jackpot.
+
+Playtest 26, 26 December 2026
+- You can hear and read how you land when they push you out of the truck.
+
+Playtest 25, 26 December 2026
+- The kidnappers push you out of the truck, no walking anymore.
+
+Playtest 24, 26 December 2026
+- A new game starts with the ride in the moving truck again. Click to shorten the ride.
+
 Playtest 23, 25 December 2026
 - With its Mega Stone in hand a Pokémon gets the moves that fit the Mega (stats, type, ability). They change as soon as you give it the stone or take it away, unless you picked moves by hand.
 - The automatic moves and the TMS list know the sun and rain a Pokémon brings itself. Solar Beam is on the first page for Charizard with Charizardite Y.
