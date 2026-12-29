@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Game Corner</title>
+<meta name="description" content="A nuzlocke boss rush for Pokémon Emerald, played with the mouse in the browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#181018">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css?b4ac5ddc">
+</head>
+<body class="pc" data-build="6ce0c3a2" data-fonts="6242276,6242788,6308836,6309348,6208996,6209508" data-version="Playtest 38, 29 December 2026">
+<div id="notch"></div>
+<div id="all">
+ <div id="screen"><canvas id="view" width="240" height="160"></canvas>
+  <svg id="arrow" viewBox="0 0 11 15" shape-rendering="crispEdges" hidden><path fill="#18182a" d="M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H7v2h1v2H5v-1H4v-2H3v1H2v1H1v1H0z"/><path fill="#fff" d="M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v3h1v1H6v-1H5v-2H3v1H2v1H1z"/></svg>
+ </div>
+ <button id="corner" aria-label="Options"><svg width="22" height="18" viewBox="0 0 22 18" fill="currentColor"><path d="M0 0h22v4H0zM0 7h22v4H0zM0 14h22v4H0z"/></svg></button>
+ <canvas id="deck"></canvas>
+ <div id="desk"><div id="keys">
+   <button id="menu" class="key" aria-label="Options"><img src="img/key_menu.png" alt=""></button>
+   <div id="wheel" class="key" aria-label="Scroll"><img src="img/key_wheel.png" alt=""></div>
+   <button id="back" class="key" aria-label="Back"><img src="img/key_back.png" alt=""></button>
+ </div></div>
+</div>
+
+<main id="cover">
+ <section class="table">
+  <h1><img src="img/logo.png" width="128" height="32" alt="Game Corner Version"></h1>
+  <p>A nuzlocke boss rush for Pokémon Emerald. Spin for a team, scout the next boss, and try not to lose anyone on the way through all 8.</p>
+  <button id="open" class="fight" disabled>Loading</button>
+  <p id="coverText" class="small" role="status">You need your own ROM of Pokémon Emerald, the English version, as .gba or .zip. It stays on your device.</p>
+ </section>
+ <section class="shots">
+  <img src="img/shot1.png" width="240" height="160" alt="The table between two fights: spin, fight, gamble, boxes, shop">
+  <img src="img/shot2.png" width="240" height="160" alt="The slot machine with a new Pokémon">
+  <img src="img/shot3.png" width="240" height="160" alt="A fight against a boss">
+ </section>
+ <section class="table how">
+  <dl>
+   <div><dt>Left click</dt><dd>choose, drag in the boxes</dd></div>
+   <div><dt>Right click</dt><dd>back</dd></div>
+   <div><dt>Wheel</dt><dd>scroll lists</dd></div>
+   <div><dt>Just point</dt><dd>most things say what they do</dd></div>
+  </dl>
+  <p class="small">Arrow keys, X and Z or a controller work too, but the game is made for the mouse. It saves by itself.</p>
+ </section>
+ <footer><span>Playtest 38, 29 December 2026</span> <a href="credits.txt" target="_blank">Credits</a> <a href="GameCorner.bps" download>Patch for your own emulator (.bps)</a> <a href="GameCorner-mouse.lua" download>Mouse script for mGBA 0.11</a></footer>
+</main>
+
+<div id="sheet" hidden><section class="table" id="sheetMain">
+ <div class="rows">
+  <div class="loud"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" step="5" value="65" autocomplete="off"><output for="volume">65</output></div>
+  <label class="loud" id="quietRow">Mute in background<input id="quiet" type="checkbox" role="switch" autocomplete="off"></label>
+  <button class="row" id="full">Full screen</button>
+  <button class="row" id="addNote">Write a note</button>
+  <button class="row" id="saveLog">Save playtest log</button>
+  <button class="row" id="copyRun">Copy my run</button>
+  <button class="row" id="photo">Save a picture</button>
+  <button class="row" id="saveOut">Download save</button>
+  <button class="row" id="saveIn">Load a save</button>
+  <button class="row" id="sendLog" hidden>Send my logs: Off</button>
+ </div>
+ <p class="small" id="logWords">Playtesting? Write a note whenever something is off, then save the log and send me the file. It has your runs, every fight and your notes. Nothing is sent by itself.</p>
+ <button class="fight" id="close">Back to the game</button>
+ <p class="small version">Playtest 38, 29 December 2026</p>
+</section>
+<section class="table" id="noteBox" hidden>
+ <label for="note">What did you notice?</label>
+ <textarea id="note" rows="4" maxlength="180" enterkeyhint="done"></textarea>
+ <p class="small">The log remembers where in the run you wrote it.</p>
+ <button class="fight" id="noteAdd">Add to my log</button>
+ <button class="row" id="noteBack">Cancel</button>
+</section>
+<section class="table" id="sendBox" hidden>
+ <p>Send your playtest log to the developer after every run? It has your runs, fights, notes and your browser version. Nothing else.</p>
+ <div class="rows"><button class="row" id="sendYes">Yes</button><button class="row" id="sendNo">No</button></div>
+ <p class="small">With a yes it is also sent when you leave after a new fight. You can change this in the options at any time. <a id="sendShow" href="example_log.txt" target="_blank" rel="noopener">See an example</a></p>
+</section></div>
+<div id="said" role="status" hidden></div>
+<input id="file" type="file" hidden>
+<input id="letters" value="........" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" aria-label="Name">
+<script src="store.js?b4ac5ddc"></script>
+<script src="patch.js?b4ac5ddc"></script>
+<script src="app.js?b4ac5ddc"></script>
+<script src="touch.js?b4ac5ddc"></script>
+</body>
+</html>

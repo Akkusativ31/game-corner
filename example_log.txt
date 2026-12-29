@@ -1,0 +1,53 @@
+﻿This is an example. Your own log looks like this, with your own fights and notes.
+
+GAME CORNER, PLAYTEST LOG
+Version: Playtest 33, 26 December 2026 (9d7562ed)
+Sent by itself: 2026-12-26 23:28
+Browser: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36
+
+Game Corner, Playtest 33
+Run 1, House rules, next: BRAWLY, 0 died, 0 lost fights
+- Grovyle: Energy Ball, X-Scissor, Quick Attack, Assurance (6 KOs)
+- Azumarill: Aqua Tail, Play Rough, Charm, Slam (0 KOs)
+- Lombre: Bubble Beam, Mega Drain, Leech Seed, Knock Off (0 KOs)
+- Pelipper: Air Slash, Water Pulse, Agility, Quick Attack (0 KOs)
+- Gyarados: Waterfall, Crunch, Ice Fang, Scary Face (0 KOs)
+- Bibarel: Headbutt, Crunch, Yawn, Aqua Jet (0 KOs)
+
+
+== Playtest 33, new game, played 0:00
+
+==== Run 1, House rules
+Starter: Treecko, Quiet
+Spin: Marill, Bold
+Spin: Lombre, Sassy
+Spin: Wingull, Sassy
+Spin: Magikarp, Calm
+Spin: Bibarel, Adamant
+
+-- ROXANNE, try 1, 300 coins, played 0:00
+  Grovyle: Energy Ball, X-Scissor, Quick Attack, Pound
+  Marill: Bubble Beam, Slam, Charm, Rollout
+  Lombre: Water Gun, Knock Off, Mega Drain, Flail
+  Wingull: Wing Attack, Water Gun, Quick Attack, Supersonic
+  Magikarp: Tackle, Splash
+  Bibarel: Headbutt, Aqua Jet, Water Gun, Rollout
+1. Grovyle 100% Energy Ball / Aron 100% Stealth Rock
+2. Grovyle 100% Pound / Aron 3% Sandstorm
+   Aron is out, Pound from Grovyle
+3. Grovyle 100% Quick Attack / Growlithe 2% Rock Tomb
+   Growlithe is out, Quick Attack from Grovyle
+4. Grovyle 100% Energy Ball / Shuckle 30% Skitter Smack
+   Shuckle is out, Energy Ball from Grovyle
+5. Grovyle 100% Energy Ball / Larvitar 3% Rock Tomb
+   Larvitar is out, Energy Ball from Grovyle
+6. Grovyle 100% X-Scissor / Diglett 3% Bulldoze
+   Diglett is out, X-Scissor from Grovyle
+7. Grovyle 100% Pound / Corsola 2% Reflect
+   Corsola is out, Pound from Grovyle
+WON after 7 turns, 0 died, played 0:01
+
+Prize: Leftovers (not Focus Sash, Assault Vest)
+Bonus: Sableye, Careful
+Spin: Crobat, Modest
+Spin: Spoink, Quirky
