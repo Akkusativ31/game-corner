@@ -71,10 +71,11 @@ function draw() {
 
 // ---------------------------------------------------------------- sound: small pieces, one behind the other
 const sound = { ctx: null, out: null, next: 0, volume: 0, quiet: false, behind: !document.hasFocus(), past: [], again: null, away: false, clock: 0, since: 0 };
-// Volume 0: the page has no sound at all, so the music of another app on the phone goes on. 'playback' would stop it, 'ambient' doesn't.
+// 'ambient': the music of another app on the phone goes on, whatever the volume is ('playback' stopped it). The price: an iPhone on silent has no game sound.
+// Volume 0: the page has no sound at all.
 function soundStart() {
   sound.used = true;
-  try { if (navigator.audioSession) navigator.audioSession.type = sound.volume ? 'playback' : 'ambient'; } catch {}
+  try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch {}
   if (!sound.volume) { if (sound.ctx?.state === 'running') sound.ctx.suspend().catch(() => {}); return; }
   if (!sound.ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; try { sound.ctx = new A({ latencyHint: 'interactive' }); } catch { return; }
     sound.out = sound.ctx.createGain(); sound.out.gain.value = soundGain(); sound.out.connect(sound.ctx.destination); sound.next = 0; sound.since = performance.now(); }
@@ -324,6 +325,10 @@ if (!document.fullscreenEnabled) $('full').hidden = true;
 $('full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); options(false); };
 document.addEventListener('fullscreenchange', () => $('full').textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen');
 $('saveIn').onclick = () => pick('save');
+$('restart').onclick = async () => {   // to the start page of the game, that is where NEW GAME is. Without the snapshot it begins from the last save
+  if (!confirm('Go back to the start screen? You continue from your last save, or pick NEW GAME there.')) return;
+  started = playing = false; await store.drop('snapshot'); location.reload();
+};
 // Text from the game, in its own letters: the last runs for a chat (src/run_text.c in the hack) and the log of a playtester (src/play_log.c). Notes go the other way.
 const ASK = { RUNS: 0, LOG: 1, NEXT: 2, NOTE: 255 };
 const SIGNS = { 0: ' ', 0x1B: 'é', 0x06: 'É', 0x15: 'ß', 0x2D: '&', 0x2E: '+', 0x35: '=', 0x5B: '%', 0x5C: '(', 0x5D: ')', 0xAB: '!', 0xAC: '?', 0xAD: '.', 0xAE: '-', 0xB4: "'", 0xB3: "'", 0xB1: '"', 0xB2: '"', 0xB5: '♂', 0xB6: '♀', 0xB8: ',', 0xB9: '×', 0xBA: '/', 0xF0: ':', 0xF1: 'Ä', 0xF2: 'Ö', 0xF3: 'Ü', 0xF4: 'ä', 0xF5: 'ö', 0xF6: 'ü', 0xFE: '\n' };
@@ -443,4 +448,4 @@ window.Module = { print() {}, printErr() {}, onRuntimeInitialized: async () => {
   M = window.Module; requestAnimationFrame(frame); rom = await store.get('rom').catch(() => null); ready(); patch.load().catch(() => {});
 } };
 if (typeof DecompressionStream === 'undefined' || typeof WebAssembly === 'undefined') { $('open').textContent = 'Not in this browser'; status('This browser is too old for the game. A current Chrome, Edge, Firefox or Safari works.', true); }
-else { const s = document.createElement('script'); s.src = 'player.js?3c9e0a61'; s.onerror = () => status('The player could not be loaded. Reload the page.', true); document.body.append(s); }
+else { const s = document.createElement('script'); s.src = 'player.js?c04d77fe'; s.onerror = () => status('The player could not be loaded. Reload the page.', true); document.body.append(s); }
