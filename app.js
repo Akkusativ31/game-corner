@@ -71,8 +71,11 @@ function draw() {
 
 // ---------------------------------------------------------------- sound: small pieces, one behind the other
 const sound = { ctx: null, out: null, next: 0, volume: 0, quiet: false, behind: !document.hasFocus(), past: [], again: null, away: false, clock: 0, since: 0 };
+// Volume 0: the page has no sound at all, so the music of another app on the phone goes on. 'playback' would stop it, 'ambient' doesn't.
 function soundStart() {
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+  sound.used = true;
+  try { if (navigator.audioSession) navigator.audioSession.type = sound.volume ? 'playback' : 'ambient'; } catch {}
+  if (!sound.volume) { if (sound.ctx?.state === 'running') sound.ctx.suspend().catch(() => {}); return; }
   if (!sound.ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; try { sound.ctx = new A({ latencyHint: 'interactive' }); } catch { return; }
     sound.out = sound.ctx.createGain(); sound.out.gain.value = soundGain(); sound.out.connect(sound.ctx.destination); sound.next = 0; sound.since = performance.now(); }
   if (sound.ctx.state !== 'running') sound.ctx.resume().catch(() => {});
@@ -86,7 +89,7 @@ function soundDead() {
 }
 function soundWake() {
   if (!started || !playing) return;
-  if (sound.ctx && (sound.away && isTouch() || soundDead())) {
+  if (sound.ctx && sound.volume && (sound.away && isTouch() || soundDead())) {
     const old = sound.ctx, out = sound.out; sound.ctx = sound.out = sound.again = null; sound.past = [];
     try { out.gain.setTargetAtTime(0, old.currentTime, .004); } catch {} setTimeout(() => old.close?.().catch(() => {}), 60);
   }
@@ -111,7 +114,7 @@ function soundPiece(n) {
 // Volume is 0 to 1, squared, so that every step of the slider sounds the same size. quiet: the option "Mute in background", behind: another window has the focus.
 const soundGain = () => sound.quiet && sound.behind ? 0 : sound.volume ** 2;
 function soundLevel() { if (sound.ctx) sound.out.gain.setTargetAtTime(soundGain(), sound.ctx.currentTime, .007); }   // there within 20 ms, no click
-function soundVolume(v) { sound.volume = v; soundLevel(); }
+function soundVolume(v) { const was = sound.volume; sound.volume = v; if (sound.used && !v !== !was) soundStart(); soundLevel(); }
 // The game stands still behind the options. Its last two seconds play again while the slider moves, so you hear how loud it will be.
 function soundAgain() {
   const a = sound.ctx; if (!a || !sound.past.length) return;
@@ -440,4 +443,4 @@ window.Module = { print() {}, printErr() {}, onRuntimeInitialized: async () => {
   M = window.Module; requestAnimationFrame(frame); rom = await store.get('rom').catch(() => null); ready(); patch.load().catch(() => {});
 } };
 if (typeof DecompressionStream === 'undefined' || typeof WebAssembly === 'undefined') { $('open').textContent = 'Not in this browser'; status('This browser is too old for the game. A current Chrome, Edge, Firefox or Safari works.', true); }
-else { const s = document.createElement('script'); s.src = 'player.js?01c13bff'; s.onerror = () => status('The player could not be loaded. Reload the page.', true); document.body.append(s); }
+else { const s = document.createElement('script'); s.src = 'player.js?3c9e0a61'; s.onerror = () => status('The player could not be loaded. Reload the page.', true); document.body.append(s); }
