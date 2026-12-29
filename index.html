@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Game Corner</title>
-<meta name="description" content="A nuzlocke boss rush for Pokémon Emerald, played with the mouse in the browser.">
+<meta name="description" content="A fast paced boss rush nuzlocke experience made in emerald expansion, with a game corner gambling theme.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#181018">
@@ -28,7 +28,7 @@
 <main id="cover">
  <section class="table">
   <h1><img src="img/logo.png" width="128" height="32" alt="Game Corner Version"></h1>
-  <p>A nuzlocke boss rush for Pokémon Emerald. Spin for a team, scout the next boss, and try not to lose anyone on the way through all 8.</p>
+  <p>A fast paced boss rush nuzlocke experience made in emerald expansion, with a game corner gambling theme.</p>
   <button id="open" class="fight" disabled>Loading</button>
   <p id="coverText" class="small" role="status">You need your own ROM of Pokémon Emerald, the English version, as .gba or .zip. It stays on your device.</p>
  </section>
@@ -81,6 +81,23 @@
 <div id="said" role="status" hidden></div>
 <input id="file" type="file" hidden>
 <input id="letters" value="........" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" aria-label="Name">
+<script>
+// Pictures only in whole sizes of real screen pixels, also when Windows or the browser zooms (125 %, 150 %)
+(() => {
+  const fit = () => {
+    const d = window.devicePixelRatio || 1, c = document.getElementById('cover');
+    c.style.backgroundSize = `auto, ${Math.round(3 * d) * 16 / d}px ${Math.round(3 * d) * 16 / d}px`;
+    c.style.backgroundPosition = '0 0, 0 0';
+    for (const i of c.querySelectorAll('h1 img, .shots img')) {
+      const w = +i.getAttribute('width'), logo = w < 200, box = i.closest('.table, .shots'), s = getComputedStyle(box);
+      const room = Math.min(box.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), logo ? 512 : 480), k = Math.max(1, Math.floor(room * d / w + .01));
+      i.style.maxWidth = 'none'; i.style.width = w * k / d + 'px'; i.style.height = i.getAttribute('height') * k / d + 'px'; i.style.transform = '';
+      const r = i.getBoundingClientRect(), off = v => (Math.round(v * d) - v * d) / d; i.style.transform = `translate(${off(r.left)}px,${off(r.top + c.scrollTop)}px)`;
+    }
+  };
+  fit(); addEventListener('resize', fit); addEventListener('load', fit); if (document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
 <script src="store.js?b4ac5ddc"></script>
 <script src="patch.js?b4ac5ddc"></script>
 <script src="app.js?b4ac5ddc"></script>

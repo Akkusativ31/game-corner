@@ -1,6 +1,6 @@
 # Game Corner
 
-A nuzlocke boss rush for Pokémon Emerald, played with the mouse.
+A fast paced boss rush nuzlocke experience made in emerald expansion, with a game corner gambling theme.
 
 **Play it here: https://akkusativ31.github.io/game-corner/**
 
